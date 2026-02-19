@@ -1,0 +1,18 @@
+{
+  "project_type": 1,
+  "app_name": "Tes",
+  "app_id": "com.example.api",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "selected_permissions": [
+    "android.permission.INTERNET",
+    "android.permission.CAMERA",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.READ_EXTERNAL_STORAGE"
+  ],
+  "fullscreen_mode": "1",
+  "screen_orientation": "1",
+  "build_type": "1"
+}

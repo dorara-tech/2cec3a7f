@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0c29">
+    <meta name="description" content="Pengaturan Permainan Tetris">
+    <title>Tetris - Pengaturan</title>
+    <link rel="stylesheet" href="../assets/css/settings.css">
+    <link rel="manifest" href="../assets/publik/manifest.json">
+</head>
+<body style="touch-action: none; overflow: hidden;">
+    <div class="menu-container">
+        <div class="header">
+            <h1>PENGATURAN</h1>
+        </div>
+        
+        <div class="settings-container">
+            <div class="setting-item">
+                <label for="difficulty">Tingkat Kesulitan:</label>
+                <select id="difficulty">
+                    <option value="easy">Mudah</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Sulit</option>
+                </select>
+            </div>
+            
+            <div class="setting-item">
+                <label for="theme">Tema:</label>
+                <select id="theme">
+                    <option value="default">Default</option>
+                    <option value="dark">Gelap</option>
+                    <option value="colorful">Berwarna</option>
+                </select>
+            </div>
+            
+            <div class="setting-item">
+                <label for="music">Musik:</label>
+                <input type="range" id="music" min="0" max="100" value="50">
+            </div>
+            
+            <div class="setting-item">
+                <label for="sound">Efek Suara:</label>
+                <input type="range" id="sound" min="0" max="100" value="80">
+            </div>
+            
+            <button id="save-button" class="menu-btn">SIMPAN</button>
+            <button id="back-button" class="menu-btn">KEMBALI</button>
+        </div>
+    </div>
+
+    <script src="../assets/js/settings.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('../sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

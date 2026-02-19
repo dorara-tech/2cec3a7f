@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0c29">
+    <meta name="description" content="Bantuan Permainan Tetris">
+    <title>Tetris - Bantuan</title>
+    <link rel="stylesheet" href="../assets/css/help.css">
+    <link rel="manifest" href="../assets/publik/manifest.json">
+</head>
+<body style="touch-action: none; overflow: hidden;">
+    <div class="menu-container">
+        <div class="header">
+            <h1>BANTUAN</h1>
+        </div>
+        
+        <div class="help-container">
+            <div class="help-section">
+                <h2>Tujuan Permainan</h2>
+                <p>Tujuan permainan Tetris adalah untuk mengatur blok-blok (tetromino) yang jatuh agar membentuk garis horizontal yang penuh. Ketika garis penuh terbentuk, maka garis tersebut akan hilang dan Anda mendapatkan poin.</p>
+            </div>
+            
+            <div class="help-section">
+                <h2>Kontrol</h2>
+                <ul>
+                    <li><strong>Panah Kiri/Kanan</strong>: Menggerakkan blok ke kiri/kanan</li>
+                    <li><strong>Panah Bawah</strong>: Mempercepat jatuhnya blok (tahan tombol)</li>
+                    <li><strong>Panah Atas</strong>: Memutar blok</li>
+                    <li><strong>Spasi</strong>: Menjatuhkan blok langsung ke bawah</li>
+                    <li><strong>P</strong>: Jeda permainan</li>
+                </ul>
+            </div>
+            
+            <div class="help-section">
+                <h2>Skor</h2>
+                <p>Anda mendapatkan poin setiap kali berhasil menghilangkan garis:</p>
+                <ul>
+                    <li>1 garis: 10 poin</li>
+                    <li>2 garis: 15 poin</li>
+                    <li>3 garis: 20 poin</li>
+                    <li>4 garis (Tetris): 25 poin</li>
+                </ul>
+            </div>
+            
+            <button id="back-button" class="menu-btn">KEMBALI</button>
+        </div>
+    </div>
+
+    <script src="../assets/js/help.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('../sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

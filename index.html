@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0c29">
+    <meta name="description" content="Permainan Tetris Klasik">
+    <title>Tetris - Menu</title>
+    <link rel="stylesheet" href="assets/css/menu.css">
+    <link rel="manifest" href="assets/publik/manifest.json">
+</head>
+<body style="touch-action: none; overflow: hidden;">
+    <div class="menu-container">
+        <div class="header">
+            <h1>TETRIS</h1>
+        </div>
+        
+        <div class="menu-buttons">
+            <button id="play-button" class="menu-btn">MULAI</button>
+            <button id="settings-button" class="menu-btn">PENGATURAN</button>
+            <button id="highscores-button" class="menu-btn">NILAI TERTINGGI</button>
+            <button id="help-button" class="menu-btn">BANTUAN</button>
+            <button id="exit-button" class="menu-btn">KELUAR</button>
+        </div>
+    </div>
+
+    <script src="assets/js/menu.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedSettings = localStorage.getItem('tetrisSettings');
+            
+            if (savedSettings) {
+                const settings = JSON.parse(savedSettings);
+                
+                if (settings.theme && settings.theme !== 'default') {
+                    document.body.classList.add(`theme-${settings.theme}`);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

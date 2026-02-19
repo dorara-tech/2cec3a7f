@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0c29">
+    <meta name="description" content="Permainan Tetris">
+    <title>Tetris</title>
+    <link rel="stylesheet" href="../assets/css/game.css">
+    <link rel="manifest" href="../assets/publik/manifest.json">
+</head>
+<body style="touch-action: none; overflow: hidden;">
+    <div class="game-container">
+        <div class="header">
+            <h1>TETRIS</h1>
+        </div>
+        
+        <div class="game-area">
+            <div class="game-board" id="board"></div>
+            
+            <div class="side-panel">
+                <div class="next-piece-container">
+                    <h3>BLOK BERIKUTNYA</h3>
+                    <div class="next-piece" id="next-piece"></div>
+                </div>
+                
+                <div class="score-container">
+                    <h3>SKOR</h3>
+                    <div id="score">0</div>
+                </div>
+                
+                <div class="level-container">
+                    <h3>LEVEL</h3>
+                    <div id="level">1</div>
+                </div>
+                
+                <button id="pause-button" class="menu-btn">JEDA</button>
+            </div>
+            
+            <button class="control-btn rotate-btn" id="rotate-button">↻</button>
+        </div>
+        
+        <div class="mobile-controls">
+            <div class="control-row">
+                <button class="control-btn" id="left-button">←</button>
+                <button class="control-btn" id="soft-drop-button">↓</button>
+                <button class="control-btn" id="right-button">→</button>
+            </div>
+        </div>
+        
+        <div id="pause-modal" class="modal">
+            <div class="modal-content">
+                <h2>PERMAINAN DIJEDA</h2>
+                <button id="resume-button" class="modal-btn">LANJUTKAN</button>
+                <button id="restart-button" class="modal-btn">MULAI ULANG</button>
+                <button id="settings-modal-button" class="modal-btn">PENGATURAN</button>
+                <button id="menu-button" class="modal-btn">MENU UTAMA</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/game.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('../sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedSettings = localStorage.getItem('tetrisSettings');
+            
+            if (savedSettings) {
+                const settings = JSON.parse(savedSettings);
+                
+                if (settings.theme && settings.theme !== 'default') {
+                    document.body.classList.add(`theme-${settings.theme}`);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
